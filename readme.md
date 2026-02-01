@@ -1,11 +1,11 @@
 # 🎓 Smart Study Assistant
 ### Projet HCI / HSI — ENSEEIHT (N7) / Groupe I 
-## MOUKIL Aya & MBARKIOU Mohamed
 
 > **Un système interactif distribué d'entraînement pédagogique (QCM), implémenté via plusieurs agents Ingescape en Node.js avec une interface Web locale.**
 
 ---
-
+> By:  *Moukil Aya* - *Mbarkiou Mohamed*
+---
 ## 📋 Table des matières
 
 1. [Présentation du projet](#1-présentation-du-projet)
