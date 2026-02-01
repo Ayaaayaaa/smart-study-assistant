@@ -1,0 +1,145 @@
+[
+  {
+    "topic": "OOP_Java",
+    "cards": [
+      {
+        "id": "oop_normal",
+        "when": { "stress_min": 0.0, "stress_max": 0.6 },
+        "title": "Rappel OOP (Java)",
+        "bullets": [
+          "Interface = contrat (peut avoir default methods)",
+          "Classe abstraite = factoriser état + comportements",
+          "Préférer composition à héritage si possible"
+        ],
+        "common_mistakes": ["Confondre interface et classe abstraite", "Utiliser l’héritage pour “réutiliser du code” sans relation 'is-a'"],
+        "micro_action": "Explique en 1 phrase : interface vs classe abstraite."
+      },
+      {
+        "id": "oop_calm",
+        "when": { "stress_min": 0.6, "stress_max": 1.0 },
+        "title": "On ralentit (30 secondes)",
+        "bullets": [
+          "Respire 4–4–4 (inspire, bloque, expire)",
+          "Lis les mots-clés : 'contrat', 'héritage', 'polymorphisme'",
+          "Élimine 2 choix avant de décider"
+        ],
+        "micro_action": "Clique Next quand tu es prêt(e)."
+      }
+    ]
+  },
+  {
+    "topic": "Web_API",
+    "cards": [
+      {
+        "id": "web_normal",
+        "when": { "stress_min": 0.0, "stress_max": 0.6 },
+        "title": "Rappel API Web",
+        "bullets": [
+          "REST stateless : chaque requête est autonome",
+          "201 = Created, 204 = No Content",
+          "DTO = contrat API, évite d’exposer le domaine"
+        ],
+        "common_mistakes": ["Confondre PUT (remplacement) et PATCH (partiel)", "Ignorer la validation des entrées"],
+        "micro_action": "Donne un exemple de code HTTP correct pour une création."
+      },
+      {
+        "id": "web_calm",
+        "when": { "stress_min": 0.6, "stress_max": 1.0 },
+        "title": "Stratégie anti-stress (Web)",
+        "bullets": [
+          "Repère le verbe : 'création', 'mise à jour', 'auth'",
+          "Pense aux codes HTTP standards",
+          "Choisis la réponse la plus “contrat API”"
+        ],
+        "micro_action": "Clique Next quand tu es prêt(e)."
+      }
+    ]
+  },
+  {
+    "topic": "Security",
+    "cards": [
+      {
+        "id": "sec_normal",
+        "when": { "stress_min": 0.0, "stress_max": 0.6 },
+        "title": "Rappel Sécurité",
+        "bullets": [
+          "XSS = exécution script côté navigateur",
+          "CSRF = action non voulue via navigateur authentifié",
+          "Mots de passe : hash adaptatif + sel (bcrypt/argon2)",
+          "CSP limite l’exécution de scripts"
+        ],
+        "common_mistakes": ["Confondre XSS (client) et SQLi (serveur)", "Croire que HTTPS remplace l’auth/CSRF"],
+        "micro_action": "Cite 2 protections contre XSS."
+      },
+      {
+        "id": "sec_calm",
+        "when": { "stress_min": 0.6, "stress_max": 1.0 },
+        "title": "Calm check (Sécurité)",
+        "bullets": [
+          "Rappelle-toi : XSS = navigateur, CSRF = navigateur authentifié",
+          "Pense 'least privilege' = limiter l’impact",
+          "Prends 10 secondes pour relire la question"
+        ],
+        "micro_action": "Clique Next quand tu es prêt(e)."
+      }
+    ]
+  },
+  {
+    "topic": "Testing_QA",
+    "cards": [
+      {
+        "id": "qa_normal",
+        "when": { "stress_min": 0.0, "stress_max": 0.6 },
+        "title": "Rappel Tests / QA",
+        "bullets": [
+          "Unit = rapide, isolé (mocks)",
+          "Integration = modules ensemble (DB, API)",
+          "Couverture ≠ qualité des tests",
+          "CI/CD réduit régressions"
+        ],
+        "common_mistakes": ["Avoir 90% coverage sans assertions utiles", "Trop dépendre de E2E lents"],
+        "micro_action": "Donne un exemple d’objectif d’un test d’intégration."
+      },
+      {
+        "id": "qa_calm",
+        "when": { "stress_min": 0.6, "stress_max": 1.0 },
+        "title": "Mini-méthode (QA)",
+        "bullets": [
+          "Si 'isolé' → unit",
+          "Si 'ensemble' → integration",
+          "Si 'utilisateur' → e2e/uat"
+        ],
+        "micro_action": "Clique Next quand tu es prêt(e)."
+      }
+    ]
+  },
+  {
+    "topic": "Architecture_Design",
+    "cards": [
+      {
+        "id": "arch_normal",
+        "when": { "stress_min": 0.0, "stress_max": 0.6 },
+        "title": "Rappel Architecture / Design",
+        "bullets": [
+          "MVC : Model (données/logique), View (affichage), Controller (actions)",
+          "Factory = création d’objets",
+          "Adapter = convertir une interface",
+          "Microservices : indépendance mais complexité ops"
+        ],
+        "common_mistakes": ["Choisir microservices sans besoin", "Oublier observabilité (logs/metrics/traces)"],
+        "micro_action": "Donne un avantage ET un coût des microservices."
+      },
+      {
+        "id": "arch_calm",
+        "when": { "stress_min": 0.6, "stress_max": 1.0 },
+        "title": "Pause mentale (Architecture)",
+        "bullets": [
+          "Repère le pattern : création (Factory), interface (Adapter), notification (Observer)",
+          "Microservices = ops + réseau",
+          "Lis chaque choix une fois calmement"
+        ],
+        "micro_action": "Clique Next quand tu es prêt(e)."
+      }
+    ]
+  }
+]

@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Study Assistant</title>
+    <style>
+      :root {
+        --bg: #0f1320;
+        --card: #151a2b;
+        --text: #e9ecf1;
+        --muted: #9aa3b2;
+        --accent: #7aa2ff;
+        --danger: #ff5c75;
+        --ok: #46d39a;
+        --warning: #ffb84d;
+        --border: rgba(255,255,255,0.10);
+        --shadow: 0 16px 40px rgba(0,0,0,0.28);
+      }
+
+      [data-theme="light"] {
+        --bg: #f5f7fa;
+        --card: #ffffff;
+        --text: #1a202c;
+        --muted: #4a5568;
+        --border: rgba(0,0,0,0.10);
+        --shadow: 0 8px 24px rgba(0,0,0,0.08);
+      }
+
+      * { 
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        background: radial-gradient(1200px 800px at 20% 10%, rgba(122,162,255,0.14), transparent 60%),
+                    radial-gradient(1000px 700px at 80% 30%, rgba(70,211,154,0.10), transparent 60%),
+                    var(--bg);
+        color: var(--text);
+        transition: background 0.3s ease, color 0.3s ease;
+        min-height: 100vh;
+      }
+
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+
+      /* Header */
+      header {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+      }
+
+      header h1 {
+        font-size: 24px;
+        letter-spacing: -0.3px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .header-right {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .theme-toggle {
+        background: rgba(255,255,255,0.05);
+        border: 1px solid var(--border);
+        color: var(--text);
+        padding: 8px 12px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-size: 20px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .theme-toggle:hover {
+        background: rgba(255,255,255,0.08);
+        transform: scale(1.05);
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid var(--border);
+        background: rgba(255,255,255,0.03);
+        padding: 8px 14px;
+        border-radius: 999px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #666;
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      .dot.ok { background: var(--ok); }
+      .dot.bad { background: var(--danger); }
+
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+      }
+
+      /* Grid Layout */
+      .grid {
+        display: grid;
+        grid-template-columns: 1.4fr 0.6fr;
+        gap: 20px;
+      }
+
+      @media (max-width: 960px) {
+        .grid { grid-template-columns: 1fr; }
+      }
+
+      /* Cards */
+      .card {
+        background: rgba(255,255,255,0.03);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: var(--shadow);
+        transition: all 0.3s ease;
+      }
+
+      /* Question Area */
+      .question-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .question {
+        font-size: 20px;
+        line-height: 1.5;
+        margin: 16px 0;
+        white-space: pre-wrap;
+        animation: fadeIn 0.4s ease;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .meta {
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 12px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(255,255,255,0.03);
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+
+      /* Timer */
+      .timer {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid var(--border);
+        font-size: 14px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Options */
+      .options {
+        display: grid;
+        gap: 10px;
+        margin: 20px 0;
+      }
+
+      .option {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        padding: 14px 16px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: rgba(255,255,255,0.02);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .option::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(122,162,255,0.1), transparent);
+        opacity: 0;
+        transition: opacity 0.2s ease;
+      }
+
+      .option:hover {
+        background: rgba(255,255,255,0.05);
+        transform: translateX(4px);
+        border-color: rgba(122,162,255,0.3);
+      }
+
+      .option:hover::before {
+        opacity: 1;
+      }
+
+      .option.selected {
+        background: rgba(122,162,255,0.12);
+        border-color: rgba(122,162,255,0.4);
+      }
+
+      .option input[type="radio"] {
+        margin-top: 3px;
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+      }
+
+      .option-text {
+        flex: 1;
+        line-height: 1.5;
+      }
+
+      /* Confidence Slider */
+      .confidence-section {
+        margin: 20px 0;
+      }
+
+      .confidence-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+
+      input[type="range"] {
+        width: 100%;
+        height: 8px;
+        border-radius: 999px;
+        background: rgba(255,255,255,0.08);
+        outline: none;
+        -webkit-appearance: none;
+      }
+
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--accent);
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      input[type="range"]::-webkit-slider-thumb:hover {
+        transform: scale(1.2);
+        box-shadow: 0 0 0 8px rgba(122,162,255,0.2);
+      }
+
+      input[type="range"]::-moz-range-thumb {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--accent);
+        cursor: pointer;
+        border: none;
+      }
+
+      /* Buttons */
+      .btn-row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      button {
+        border: 1px solid var(--border);
+        background: rgba(255,255,255,0.03);
+        color: var(--text);
+        padding: 11px 18px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-size: 14px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      }
+
+      button:active {
+        transform: translateY(0);
+      }
+
+      button.primary {
+        background: linear-gradient(135deg, rgba(122,162,255,0.18), rgba(122,162,255,0.12));
+        border-color: rgba(122,162,255,0.4);
+        color: #fff;
+      }
+
+      button.primary:hover {
+        background: linear-gradient(135deg, rgba(122,162,255,0.25), rgba(122,162,255,0.18));
+      }
+
+      button.danger {
+        background: rgba(255,92,117,0.12);
+        border-color: rgba(255,92,117,0.35);
+      }
+
+      button:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      button:disabled:hover {
+        transform: none;
+        box-shadow: none;
+      }
+
+      button.full-width {
+        width: 100%;
+        justify-content: center;
+      }
+
+      /* Info Sections */
+      .info-section {
+        background: rgba(255,255,255,0.04);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+        margin: 16px 0;
+        animation: slideIn 0.4s ease;
+      }
+
+      @keyframes slideIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .info-title {
+        font-weight: 600;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+      }
+
+      .info-content {
+        white-space: pre-wrap;
+        line-height: 1.6;
+        color: var(--text);
+        font-size: 14px;
+      }
+
+      /* Activity Log */
+      .log-container {
+        max-height: 400px;
+        overflow-y: auto;
+        background: rgba(0,0,0,0.20);
+        border-radius: 10px;
+        padding: 12px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 12px;
+        line-height: 1.6;
+      }
+
+      /* Keyboard Shortcuts Help */
+      .shortcuts {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+        box-shadow: var(--shadow);
+        max-width: 300px;
+        display: none;
+        z-index: 1000;
+      }
+
+      .shortcuts.visible {
+        display: block;
+        animation: slideUp 0.3s ease;
+      }
+
+      @keyframes slideUp {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .shortcut-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        font-size: 13px;
+      }
+
+      .key {
+        background: rgba(255,255,255,0.08);
+        padding: 2px 8px;
+        border-radius: 6px;
+        font-family: monospace;
+        font-weight: 600;
+      }
+
+      .shortcuts-toggle {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: var(--shadow);
+        z-index: 999;
+        font-size: 20px;
+        transition: all 0.2s ease;
+      }
+
+      .shortcuts-toggle:hover {
+        transform: scale(1.1);
+      }
+
+      /* Start Panel */
+      .start-panel {
+        text-align: center;
+        padding: 60px 40px;
+      }
+
+      .start-panel h2 {
+        font-size: 32px;
+        margin-bottom: 12px;
+      }
+
+      .start-panel p {
+        color: var(--muted);
+        margin-bottom: 32px;
+        font-size: 16px;
+      }
+
+      /* Error Box */
+      .error {
+        border: 1px solid rgba(255,92,117,0.35);
+        background: rgba(255,92,117,0.10);
+        color: #ffd6dc;
+        padding: 12px 16px;
+        border-radius: 12px;
+        white-space: pre-wrap;
+        margin-top: 14px;
+        display: none;
+      }
+
+      /* Utility */
+      .row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .grow { flex: 1; }
+      .muted { color: var(--muted); }
+
+      hr {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 16px 0;
+      }
+
+      /* Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: rgba(255,255,255,0.03);
+        border-radius: 10px;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: rgba(255,255,255,0.15);
+        border-radius: 10px;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(255,255,255,0.25);
+      }
+
+      /* Toast Notifications */
+      .toast {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px 20px;
+        box-shadow: var(--shadow);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        z-index: 2000;
+        animation: toastSlide 0.3s ease;
+        max-width: 350px;
+      }
+
+      @keyframes toastSlide {
+        from { opacity: 0; transform: translateX(100%); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+
+      .toast.success { border-left: 4px solid var(--ok); }
+      .toast.error { border-left: 4px solid var(--danger); }
+      .toast.info { border-left: 4px solid var(--accent); }
+
+      /* Responsive */
+      @media (max-width: 640px) {
+        .wrap { padding: 16px; }
+        header h1 { font-size: 20px; }
+        .question { font-size: 18px; }
+        .shortcuts-toggle { bottom: 16px; right: 16px; }
+      }
+
+      /* Animations */
+      @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+      }
+
+      .float-anim {
+        animation: float 3s ease-in-out infinite;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>
+          <span class="float-anim">📚</span>
+          Smart Study Assistant
+        </h1>
+        <div class="header-right">
+          <button class="theme-toggle" id="themeToggle" title="Changer le thème">
+            <span id="themeIcon">🌙</span>
+          </button>
+          <div class="badge" id="connectionStatus" title="Connexion au backend Study_UI">
+            <span class="dot" id="connectionDot"></span>
+            <span id="connectionText">Connexion...</span>
+            <span class="pill" id="uiStateBadge">ui_state: —</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Start Panel -->
+      <section class="card start-panel" id="startPanel">
+        <h2>🎯 Prêt à apprendre ?</h2>
+        <p>
+          Clique sur le bouton ci-dessous pour commencer ta session d'étude.<br />
+          L'assistant va te poser des questions adaptées à ton niveau.
+        </p>
+        <button class="primary full-width" id="startBtn" style="max-width: 300px; margin: 0 auto;">
+          ▶ Démarrer la session
+        </button>
+      </section>
+
+      <!-- Main App -->
+      <section class="grid" id="appPanel" style="display:none;">
+        <!-- Question Panel -->
+        <div class="card">
+          <div class="question-header">
+            <div class="row">
+              <span class="pill" id="questionMeta">question: —</span>
+            </div>
+            <div class="timer" id="timer">
+              ⏱ <span id="timerValue">0:00</span>
+            </div>
+          </div>
+
+          <div class="question" id="questionText">En attente d'une question…</div>
+          <div class="meta" id="questionSub"> </div>
+
+          <!-- Multiple Choice Options -->
+          <div class="options" id="optionsContainer" style="display:none;"></div>
+
+          <!-- Confidence Slider -->
+          <div class="confidence-section">
+            <div class="confidence-header">
+              <span class="muted">Niveau de confiance</span>
+              <span class="pill">
+                <span id="confidenceValue">5</span>/10
+              </span>
+            </div>
+            <input type="range" min="0" max="10" value="5" id="confidenceSlider" />
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="btn-row">
+            <button class="primary full-width" id="btnSubmit">
+              ✅ Soumettre la réponse
+            </button>
+          </div>
+
+          <div class="btn-row" style="margin-top: 12px;">
+            <button id="btnHint">💡 Indice</button>
+            <button id="btnNext" style="flex: 1;">➡ Question suivante</button>
+            <button id="btnSkip" class="danger">⏭ Passer</button>
+          </div>
+
+          <!-- Feedback Area -->
+          <div id="feedbackContainer"></div>
+
+          <!-- Hint Display -->
+          <div id="hintContainer"></div>
+
+          <!-- Error Box -->
+          <div id="errorBox" class="error"></div>
+        </div>
+
+        <!-- Sidebar -->
+        <div>
+          <!-- Feedback & Progress Card -->
+          <div class="card" style="margin-bottom: 20px;">
+            <h3 style="font-size: 16px; margin-bottom: 12px;">📊 Feedback & Progression</h3>
+
+            <div style="margin-bottom: 16px;">
+              <div class="muted" style="margin-bottom: 8px; font-size: 12px;">Feedback</div>
+              <div id="feedbackText" style="white-space: pre-wrap; font-size: 14px;">—</div>
+            </div>
+
+            <hr />
+
+            <div style="margin-top: 16px;">
+              <div class="muted" style="margin-bottom: 8px; font-size: 12px;">Progression</div>
+              <div id="progressText" style="white-space: pre-wrap; font-size: 14px;">—</div>
+            </div>
+          </div>
+
+          <!-- Activity Log -->
+          <div class="card">
+            <h3 style="font-size: 16px; margin-bottom: 12px;">📝 Journal d'activité</h3>
+            <div class="log-container" id="activityLog">(vide)</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Keyboard Shortcuts Toggle -->
+    <div class="shortcuts-toggle" id="shortcutsToggle" title="Raccourcis clavier (?)">
+      ⌨️
+    </div>
+
+    <!-- Keyboard Shortcuts Panel -->
+    <div class="shortcuts" id="shortcuts">
+      <h4 style="margin-bottom: 12px;">Raccourcis clavier</h4>
+      <div class="shortcut-item">
+        <span>Soumettre</span>
+        <span class="key">Enter</span>
+      </div>
+      <div class="shortcut-item">
+        <span>Indice</span>
+        <span class="key">H</span>
+      </div>
+      <div class="shortcut-item">
+        <span>Question suivante</span>
+        <span class="key">N</span>
+      </div>
+      <div class="shortcut-item">
+        <span>Passer</span>
+        <span class="key">S</span>
+      </div>
+      <div class="shortcut-item">
+        <span>Aide</span>
+        <span class="key">?</span>
+      </div>
+    </div>
+<div id="actionStatus" class="meta" style="margin-top:10px;"></div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

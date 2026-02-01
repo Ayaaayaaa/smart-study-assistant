@@ -1,0 +1,336 @@
+[
+  {
+    "id": "oop_01",
+    "topic": "OOP_Java",
+    "difficulty": 2,
+    "type": "MCQ",
+    "prompt": "En Java, à quoi sert principalement une interface ?",
+    "choices": ["À hériter d’une seule classe", "À définir un contrat de méthodes", "À rendre une classe immutable", "À gérer le garbage collector"],
+    "answerIndex": 1,
+    "hint": "Contrat = méthodes attendues",
+    "explanation": "Une interface définit un contrat que des classes implémentent (plusieurs interfaces possibles)."
+  },
+  {
+    "id": "oop_02",
+    "topic": "OOP_Java",
+    "difficulty": 2,
+    "type": "MCQ",
+    "prompt": "Quelle est la différence la plus juste entre classe abstraite et interface (Java moderne) ?",
+    "choices": ["Une interface peut avoir des méthodes, une classe abstraite non", "Une classe abstraite peut contenir de l’état (attributs), une interface est plutôt contractuelle", "Une interface ne peut jamais avoir d’implémentation", "Il n’y a aucune différence"],
+    "answerIndex": 1,
+    "hint": "Pense “état + comportement commun”",
+    "explanation": "Une classe abstraite sert souvent à factoriser état/implémentations; une interface définit un contrat (peut avoir default methods)."
+  },
+  {
+    "id": "oop_03",
+    "topic": "OOP_Java",
+    "difficulty": 3,
+    "type": "MCQ",
+    "prompt": "Que garantit le polymorphisme ?",
+    "choices": ["Que le code compile plus vite", "Qu’une référence peut désigner des objets de sous-types et appeler la bonne méthode à l’exécution", "Que toutes les classes sont immuables", "Que l’héritage évite toujours le couplage"],
+    "answerIndex": 1,
+    "hint": "Binding dynamique",
+    "explanation": "Le polymorphisme permet d’utiliser un type parent/interface et d’exécuter la méthode du sous-type à l’exécution."
+  },
+  {
+    "id": "oop_04",
+    "topic": "OOP_Java",
+    "difficulty": 3,
+    "type": "MCQ",
+    "prompt": "À quoi sert le mot-clé 'final' sur une classe en Java ?",
+    "choices": ["Empêcher l’instanciation", "Empêcher l’héritage", "Forcer la sérialisation", "Rendre toutes les méthodes statiques"],
+    "answerIndex": 1,
+    "hint": "final class",
+    "explanation": "Une classe final ne peut pas être étendue (pas d’héritage)."
+  },
+  {
+    "id": "oop_05",
+    "topic": "OOP_Java",
+    "difficulty": 3,
+    "type": "MCQ",
+    "prompt": "Pourquoi préfère-t-on souvent la composition à l’héritage ?",
+    "choices": ["Parce que l’héritage ne fonctionne pas en Java", "Parce que la composition réduit le couplage et favorise la flexibilité", "Parce que la composition empêche le polymorphisme", "Parce que l’héritage est plus rapide mais moins lisible"],
+    "answerIndex": 1,
+    "hint": "Couplage",
+    "explanation": "La composition est plus flexible et limite les dépendances fortes introduites par l’héritage."
+  },
+  {
+    "id": "oop_06",
+    "topic": "OOP_Java",
+    "difficulty": 4,
+    "type": "MCQ",
+    "prompt": "Quel problème vise à éviter le principe LSP (Liskov Substitution) ?",
+    "choices": ["Des boucles infinies", "Qu’un sous-type casse les attentes du type parent", "Les erreurs de compilation", "La duplication de code"],
+    "answerIndex": 1,
+    "hint": "Substitution",
+    "explanation": "Un sous-type doit pouvoir remplacer le type parent sans altérer les propriétés attendues (contrat)."
+  },
+
+  {
+    "id": "web_01",
+    "topic": "Web_API",
+    "difficulty": 2,
+    "type": "MCQ",
+    "prompt": "Une API REST est typiquement…",
+    "choices": ["Stateful par défaut", "Stateless (sans état côté serveur entre requêtes)", "Basée uniquement sur WebSocket", "Identique à RPC"],
+    "answerIndex": 1,
+    "hint": "Stateless",
+    "explanation": "REST encourage des échanges stateless : chaque requête contient les infos nécessaires."
+  },
+  {
+    "id": "web_02",
+    "topic": "Web_API",
+    "difficulty": 2,
+    "type": "MCQ",
+    "prompt": "Quel code HTTP correspond le mieux à une création réussie ?",
+    "choices": ["200", "201", "204", "404"],
+    "answerIndex": 1,
+    "hint": "Created",
+    "explanation": "201 Created indique qu’une ressource a été créée avec succès."
+  },
+  {
+    "id": "web_03",
+    "topic": "Web_API",
+    "difficulty": 3,
+    "type": "MCQ",
+    "prompt": "À quoi sert un token JWT principalement ?",
+    "choices": ["Chiffrer la base de données", "Transporter des claims d’authentification/autorisation côté client", "Remplacer HTTPS", "Exécuter du code côté serveur"],
+    "answerIndex": 1,
+    "hint": "Claims",
+    "explanation": "JWT transporte des informations signées (claims) pour l’auth/autorisation (souvent avec Bearer)."
+  },
+  {
+    "id": "web_04",
+    "topic": "Web_API",
+    "difficulty": 3,
+    "type": "MCQ",
+    "prompt": "Pourquoi utiliser des DTO dans une API ?",
+    "choices": ["Accélérer le réseau", "Découpler le modèle interne de la représentation exposée et contrôler ce qui est envoyé", "Éviter toute validation", "Remplacer les tests"],
+    "answerIndex": 1,
+    "hint": "Découplage",
+    "explanation": "DTO = objets de transfert : on contrôle le contrat API, évite d’exposer le domaine brut."
+  },
+  {
+    "id": "web_05",
+    "topic": "Web_API",
+    "difficulty": 4,
+    "type": "MCQ",
+    "prompt": "Quelle différence correcte entre PUT et PATCH ?",
+    "choices": ["PUT = partiel, PATCH = complet", "PUT remplace (souvent) la ressource; PATCH applique une modification partielle", "PUT est interdit en REST", "PATCH signifie supprimer"],
+    "answerIndex": 1,
+    "hint": "Partiel vs complet",
+    "explanation": "PUT remplace l’état (idempotent) ; PATCH modifie partiellement."
+  },
+  {
+    "id": "web_06",
+    "topic": "Web_API",
+    "difficulty": 4,
+    "type": "MCQ",
+    "prompt": "Quel risque principal si une API ne valide pas ses entrées ?",
+    "choices": ["Seulement lenteur", "Vulnérabilités (injection, crash) + incohérences de données", "Meilleure UX", "Aucun impact"],
+    "answerIndex": 1,
+    "hint": "Security + data",
+    "explanation": "Sans validation, on ouvre la porte à des attaques et à des données invalides (erreurs, corruption)."
+  },
+
+  {
+    "id": "sec_01",
+    "topic": "Security",
+    "difficulty": 2,
+    "type": "MCQ",
+    "prompt": "Le but principal d'une attaque XSS est de…",
+    "choices": ["Lire la RAM du serveur", "Exécuter du JavaScript dans le navigateur de la victime", "Contourner HTTPS", "Modifier le DNS"],
+    "answerIndex": 1,
+    "hint": "Côté client",
+    "explanation": "XSS injecte du code exécuté dans le navigateur de l’utilisateur (vol de session, phishing, etc.)."
+  },
+  {
+    "id": "sec_02",
+    "topic": "Security",
+    "difficulty": 3,
+    "type": "MCQ",
+    "prompt": "CSRF exploite surtout…",
+    "choices": ["Un manque d’échappement HTML", "La confiance d’un site dans les actions d’un navigateur authentifié", "Un défaut de chiffrement disque", "Un bug de RAM"],
+    "answerIndex": 1,
+    "hint": "Browser authenticated",
+    "explanation": "CSRF force un navigateur authentifié à déclencher une action non voulue (protection : token CSRF, SameSite)."
+  },
+  {
+    "id": "sec_03",
+    "topic": "Security",
+    "difficulty": 3,
+    "type": "MCQ",
+    "prompt": "Pourquoi 'hashing' ≠ 'encryption' ?",
+    "choices": ["Hashing est réversible, encryption non", "Hashing est (idéalement) non réversible; encryption est réversible avec clé", "Ce sont des synonymes", "Encryption sert uniquement aux mots de passe"],
+    "answerIndex": 1,
+    "hint": "Réversibilité",
+    "explanation": "Le hash est non réversible (vérification), le chiffrement est réversible (confidentialité) avec une clé."
+  },
+  {
+    "id": "sec_04",
+    "topic": "Security",
+    "difficulty": 4,
+    "type": "MCQ",
+    "prompt": "Quel est le meilleur choix pour stocker des mots de passe ?",
+    "choices": ["MD5", "SHA-1", "Hash adaptatif + sel (ex: bcrypt/argon2)", "Base64"],
+    "answerIndex": 2,
+    "hint": "Adaptatif + salt",
+    "explanation": "On utilise un hash adaptatif (bcrypt/argon2) + sel pour résister aux attaques par dictionnaire/bruteforce."
+  },
+  {
+    "id": "sec_05",
+    "topic": "Security",
+    "difficulty": 4,
+    "type": "MCQ",
+    "prompt": "Quel mécanisme aide à limiter l’impact d’un XSS en limitant les sources de scripts ?",
+    "choices": ["CSP", "CORS", "FTP", "DNSSEC"],
+    "answerIndex": 0,
+    "hint": "Policy",
+    "explanation": "CSP (Content Security Policy) restreint les sources autorisées et limite l’exécution de scripts injectés."
+  },
+  {
+    "id": "sec_06",
+    "topic": "Security",
+    "difficulty": 5,
+    "type": "MCQ",
+    "prompt": "Pourquoi “least privilege” est important ?",
+    "choices": ["Pour augmenter les droits admin", "Pour réduire l’impact en cas de compromission", "Pour accélérer les requêtes", "Pour éviter les tests"],
+    "answerIndex": 1,
+    "hint": "Impact",
+    "explanation": "Donner le minimum de permissions réduit la surface d’attaque et limite les dégâts si un composant est compromis."
+  },
+
+  {
+    "id": "qa_01",
+    "topic": "Testing_QA",
+    "difficulty": 2,
+    "type": "MCQ",
+    "prompt": "Un test unitaire vise surtout à…",
+    "choices": ["Tester tout le système", "Tester une unité isolée (fonction/classe)", "Tester la performance réseau", "Tester l’UX avec des utilisateurs"],
+    "answerIndex": 1,
+    "hint": "Unité",
+    "explanation": "Unit test = valider une petite unité de code de façon isolée (avec mocks si besoin)."
+  },
+  {
+    "id": "qa_02",
+    "topic": "Testing_QA",
+    "difficulty": 2,
+    "type": "MCQ",
+    "prompt": "Qu’est-ce qu’un mock ?",
+    "choices": ["Un bug volontaire", "Un objet simulé pour contrôler une dépendance en test", "Un outil de build", "Un type de base de données"],
+    "answerIndex": 1,
+    "hint": "Dépendance simulée",
+    "explanation": "Un mock remplace une dépendance pour maîtriser ses retours et tester l’unité isolément."
+  },
+  {
+    "id": "qa_03",
+    "topic": "Testing_QA",
+    "difficulty": 3,
+    "type": "MCQ",
+    "prompt": "Quel test donne le meilleur feedback rapide lors du développement ?",
+    "choices": ["E2E", "Unit test", "UAT", "Pen test complet"],
+    "answerIndex": 1,
+    "hint": "Rapide",
+    "explanation": "Les unit tests sont rapides et détectent tôt les régressions."
+  },
+  {
+    "id": "qa_04",
+    "topic": "Testing_QA",
+    "difficulty": 3,
+    "type": "MCQ",
+    "prompt": "La couverture de code élevée signifie forcément…",
+    "choices": ["Que le logiciel est sans bug", "Que beaucoup de lignes sont exécutées en test, mais pas forcément que les bons cas sont testés", "Que l’UX est bonne", "Que la sécurité est parfaite"],
+    "answerIndex": 1,
+    "hint": "Couverture ≠ qualité",
+    "explanation": "La couverture mesure l’exécution, pas la pertinence des assertions ni les cas limites."
+  },
+  {
+    "id": "qa_05",
+    "topic": "Testing_QA",
+    "difficulty": 4,
+    "type": "MCQ",
+    "prompt": "Quelle pratique réduit le risque de régression lors de changements fréquents ?",
+    "choices": ["Ne jamais refactorer", "CI/CD avec tests automatisés", "Désactiver les tests en prod", "Écrire des logs uniquement"],
+    "answerIndex": 1,
+    "hint": "Pipeline",
+    "explanation": "Une CI exécute automatiquement tests/lint/build et bloque des régressions avant merge/deploy."
+  },
+  {
+    "id": "qa_06",
+    "topic": "Testing_QA",
+    "difficulty": 4,
+    "type": "MCQ",
+    "prompt": "Quel est un bon objectif d’un test d’intégration ?",
+    "choices": ["Valider une classe isolée", "Valider l’interaction entre modules (DB, API, services)", "Tester l’interface graphique avec des utilisateurs", "Tester uniquement la performance CPU"],
+    "answerIndex": 1,
+    "hint": "Interaction",
+    "explanation": "Integration test vérifie que plusieurs composants fonctionnent ensemble (contrats, data)."
+  },
+
+  {
+    "id": "arch_01",
+    "topic": "Architecture_Design",
+    "difficulty": 2,
+    "type": "MCQ",
+    "prompt": "Dans MVC, le rôle du Model est…",
+    "choices": ["Gérer l’affichage", "Gérer les données et la logique métier", "Capturer le clic souris uniquement", "Remplacer la base de données"],
+    "answerIndex": 1,
+    "hint": "Données + logique",
+    "explanation": "Le Model contient l’état et la logique; la View affiche; le Controller gère les interactions."
+  },
+  {
+    "id": "arch_02",
+    "topic": "Architecture_Design",
+    "difficulty": 3,
+    "type": "MCQ",
+    "prompt": "Quel pattern vise à créer des objets sans exposer la logique d’instanciation ?",
+    "choices": ["Observer", "Factory", "Decorator", "Adapter"],
+    "answerIndex": 1,
+    "hint": "Création",
+    "explanation": "Factory encapsule la création d’objets et centralise la logique d’instanciation."
+  },
+  {
+    "id": "arch_03",
+    "topic": "Architecture_Design",
+    "difficulty": 3,
+    "type": "MCQ",
+    "prompt": "Un microservice implique souvent…",
+    "choices": ["Une base de code unique et monolithique", "Des services indépendants déployables séparément", "Aucune communication réseau", "Un unique schéma UI"],
+    "answerIndex": 1,
+    "hint": "Indépendance",
+    "explanation": "Les microservices sont déployables indépendamment, communiquent via réseau/événements."
+  },
+  {
+    "id": "arch_04",
+    "topic": "Architecture_Design",
+    "difficulty": 4,
+    "type": "MCQ",
+    "prompt": "Pourquoi mettre en place de l’observabilité (logs/metrics/traces) ?",
+    "choices": ["Pour rendre le code plus long", "Pour comprendre, diagnostiquer, et améliorer le système en production", "Pour éviter l’UX", "Pour supprimer les tests"],
+    "answerIndex": 1,
+    "hint": "Diagnostiquer",
+    "explanation": "Observabilité = comprendre le comportement réel (latence, erreurs, flux) et résoudre vite."
+  },
+  {
+    "id": "arch_05",
+    "topic": "Architecture_Design",
+    "difficulty": 4,
+    "type": "MCQ",
+    "prompt": "À quoi sert un 'Adapter' pattern ?",
+    "choices": ["Ajouter des fonctionnalités sans modifier la classe", "Convertir une interface en une autre attendue", "Notifier des observers", "Créer des objets"],
+    "answerIndex": 1,
+    "hint": "Interface",
+    "explanation": "Adapter permet de faire collaborer des composants aux interfaces incompatibles."
+  },
+  {
+    "id": "arch_06",
+    "topic": "Architecture_Design",
+    "difficulty": 5,
+    "type": "MCQ",
+    "prompt": "Quel compromis est fréquent avec microservices vs monolithe ?",
+    "choices": ["Microservices simplifient toujours le déploiement", "Microservices augmentent complexité ops (réseau, observabilité), mais isolent le déploiement", "Monolithe nécessite toujours Kubernetes", "Monolithe est forcément plus lent"],
+    "answerIndex": 1,
+    "hint": "Complexité ops",
+    "explanation": "Microservices offrent indépendance mais ajoutent complexité opérationnelle (réseau, monitoring, cohérence)."
+  }
+]

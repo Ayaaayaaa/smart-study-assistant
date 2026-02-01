@@ -1,0 +1,602 @@
+.# > name="1- Full agent"
+.# > keyword="NodeJS"
+.# > description="A fully-fledged NodeJS agent, ready for industrial use."
+.# > agentMode="ONE"
+.# > onlyAgentDefinitionSupport="true"
+.template 0
+function typeToIGSType (type)
+   if (type = "STRING")
+       return "IGS_STRING_T"
+   elsif (type = "INTEGER")
+       return "IGS_INTEGER_T"
+   elsif (type = "DOUBLE")
+       return "IGS_DOUBLE_T"
+   elsif (type = "BOOL")
+       return "IGS_BOOL_T"
+   elsif (type = "IMPULSION")
+       return "IGS_IMPULSION_T"
+   elsif (type = "DATA")
+       return "IGS_DATA_T"
+   endif
+endfunction typeToIGSType
+
+function nameToCName (name)
+    return '$("$(name:c)":Neat)'
+endfunction nameToCName
+
+function agentNameToCAgentName (agentName)
+    return "$(my.agentName:c)"
+endfunction agentNameToCAgentName
+
+.endtemplate
+.
+.template 1
+.ignorecase = 0
+.
+.####################################################################################
+.echo "Creating directories structure ..."
+.directory.create("src")
+.
+.
+.####################################################################################
+.echo "Generating package.json"
+.output "package.json"
+{
+  "name": "$(definition.name)",
+  "version": "$(definition.version)",
+  "description": $(defined(definition->description) ?? "\"$(definition->description.)\"" ? "\"\""),
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \\"Error: no test specified\\" && exit 1",
+    "build": "node index.js"
+  },
+  "author": $(defined(definition.author) ?? "\"$(definition.author)\""? "\"\""),
+  "license": "SEE LICENSE IN LICENSE file",
+  "dependencies": {
+    "command-line-args": "*",
+    "ingescape": "*"
+  }
+}
+
+.
+.####################################################################################
+.echo "Generating src/$(agentNameToCAgentName(definition.name):lower).js"
+.output "src/$(agentNameToCAgentName(definition.name):lower).js"
+//
+//  $(definition.name) $(definition.version ?? "version " + definition.version)
+//
+//  Created $(defined(definition.author) ?? "by " + definition.author ? "") on $(date.picture())
+//
+.if (defined(definition->plainTextDescription) & string.length(definition->plainTextDescription))
+//  $(definition->plainTextDescription:block)
+//
+.endif
+//  $(definition.copyright)
+//
+
+const igs = require('ingescape');
+
+class $(agentNameToCAgentName(definition.name):Neat) {
+
+  constructor() {
+.if (count(definition.input))
+    //inputs
+.for definition.input
+.if ((input.type = "INTEGER") | (input.type = "DOUBLE"))
+    this.$(nameToCName(input.name))I = 0;
+.elsif (input.type = "BOOL")
+    this.$(nameToCName(input.name))I = false;
+.elsif (input.type = "STRING")
+    this.$(nameToCName(input.name))I = "";
+.elsif (input.type = "DATA")
+    this.$(nameToCName(input.name))I = null;
+.endif
+.endfor
+.endif
+.if (count(definition.output))
+
+    //outputs
+.endif
+.for definition.output
+.if ((output.type = "INTEGER") | (output.type = "DOUBLE"))
+    this.$(nameToCName(output.name))O = 0;
+.elsif (output.type = "BOOL")
+    this.$(nameToCName(output.name))O = false;
+.elsif (output.type = "STRING")
+    this.$(nameToCName(output.name))O = "";
+.elsif (output.type = "DATA")
+    this.$(nameToCName(output.name))O = null;
+.endif
+.endfor
+.if (count(definition.parameter))
+
+    //attributes
+.endif
+.for definition.parameter
+.if ((parameter.type = "INTEGER") | (parameter.type = "DOUBLE"))
+    this.$(nameToCName(parameter.name))A = 0;
+.elsif (parameter.type = "BOOL")
+    this.$(nameToCName(parameter.name))A = false;
+.elsif (parameter.type = "STRING")
+    this.$(nameToCName(parameter.name))A = "";
+.elsif (parameter.type = "DATA")
+    this.$(nameToCName(parameter.name))A = null;
+.endif
+.endfor
+
+    //add code here if needed
+
+  }
+.if (count(definition.input))
+
+  /////////////////////////////////////////////////////////////////////
+  //inputs
+.endif
+.for definition.input
+
+  // $(input.name)
+.if (input.type = "IMPULSION")
+  set$(nameToCName(input.name))I() {
+    //add code here if needed
+
+  }
+.else
+  set$(nameToCName(input.name))I($(nameToCName(input.name))I) {
+    this.$(nameToCName(input.name))I = $(nameToCName(input.name))I;
+
+    //add code here if needed
+
+  }
+  get$(nameToCName(input.name))I() {
+    return this.$(nameToCName(input.name))I;
+  }
+.endif
+.endfor
+.if (count(definition.output))
+
+  /////////////////////////////////////////////////////////////////////
+  //outputs
+.endif
+.for definition.output
+
+  // $(output.name)
+.if (output.type = "IMPULSION")
+  set$(nameToCName(output.name))O() {
+    //add code here if needed
+
+    igs.outputSetImpulsion("$(output.name)");
+  }
+.else
+  set$(nameToCName(output.name))O($(nameToCName(output.name))O) {
+    this.$(nameToCName(output.name))O = $(nameToCName(output.name))O;
+
+    //add code here if needed
+
+.if (output.type = "INTEGER")
+    igs.outputSetInt("$(output.name)", this.$(nameToCName(output.name))O);
+.elsif (output.type = "DOUBLE")
+    igs.outputSetDouble("$(output.name)", this.$(nameToCName(output.name))O);
+.elsif (output.type = "BOOL")
+    igs.outputSetBool("$(output.name)", this.$(nameToCName(output.name))O);
+.elsif (output.type = "STRING")
+    igs.outputSetString("$(output.name)", this.$(nameToCName(output.name))O);
+.elsif (output.type = "DATA")
+    igs.outputSetData("$(output.name)", this.$(nameToCName(output.name))O);
+.endif
+  }
+  get$(nameToCName(output.name))O() {
+    return this.$(nameToCName(output.name))O;
+  }
+.endif
+.endfor
+.if (count(definition.parameter))
+
+  /////////////////////////////////////////////////////////////////////
+  //attributes
+.endif
+.for definition.parameter
+
+  // $(parameter.name)
+  set$(nameToCName(parameter.name))A($(nameToCName(parameter.name))A) {
+    this.$(nameToCName(parameter.name))A = $(nameToCName(parameter.name))A;
+
+    //add code here if needed
+
+  }
+  get$(nameToCName(parameter.name))A() {
+    return this.$(nameToCName(parameter.name))A;
+  }
+.endfor
+.if (count (service))
+
+  /////////////////////////////////////////////////////////////////////
+  //services
+.endif
+.for definition.service
+
+  // $(service.name)
+  $(nameToCName(service.name))(\
+.for service.argument
+$(nameToCName(argument.name))\
+.if (! last ())
+, \
+.endif
+.endfor
+\) {
+    //add code here if needed
+
+  }
+.endfor
+};
+
+module.exports = {$(agentNameToCAgentName(definition.name):Neat):$(agentNameToCAgentName(definition.name):Neat)};
+
+.
+.####################################################################################
+.echo "Generating index.js"
+.output "index.js"
+//
+//  $(definition.name) $(definition.version ?? "version " + definition.version)
+//
+//  Created $(defined(definition.author) ?? "by " + definition.author ? "") on $(date.picture())
+//
+.if (defined(definition->plainTextDescription) & string.length(definition->plainTextDescription))
+//  $(definition->plainTextDescription:block)
+//
+.endif
+//  $(definition.copyright)
+//
+
+const igs = require('ingescape');
+const commandLineArgs = require('command-line-args')
+const fs = require('fs');
+const $(agentNameToCAgentName(definition.name):Neat) = require("./src/$(agentNameToCAgentName(definition.name):lower)").$(agentNameToCAgentName(definition.name):Neat);
+
+const ioTypes = igs.ioTypes();
+const ioValueTypes = igs.ioValueTypes();
+
+let verbose = false;
+let networkDevice = "";
+let port = 5670;
+let agentName = "$(definition.name)";
+let igsCertPath = "";
+let publicCertsDir = "";
+
+let $(agentNameToCAgentName(definition.name):camel) = new $(agentNameToCAgentName(definition.name):Neat)();
+
+.if (count(definition.input))
+//inputs
+.endif
+.for definition.input
+function $(nameToCName(input.name))InputCallback(ioType, name, valueType, value, myData) {
+.if (input.type = "IMPULSION")
+  igs.info(name + " changed (impulsion)");
+  $(agentNameToCAgentName(definition.name):camel).set$(nameToCName(input.name))I();
+.elsif (input.type = "DATA")
+  igs.info(name + " changed (" + (value ? value.byteLength : "0") +" bytes)");
+  $(agentNameToCAgentName(definition.name):camel).set$(nameToCName(input.name))I(value);
+.else
+  igs.info(name + " changed to " + value);
+  $(agentNameToCAgentName(definition.name):camel).set$(nameToCName(input.name))I(value);
+.endif
+}
+
+.endfor
+.if (count(definition.parameter))
+//attributes
+.endif
+.for definition.parameter
+function $(nameToCName(parameter.name))AttributeCallback(ioType, name, valueType, value, myData) {
+.if (parameter.type = "DATA")
+  igs.info(name + " changed (" + (value ? value.byteLength : "0") +" bytes)");
+  $(agentNameToCAgentName(definition.name):camel).set$(nameToCName(parameter.name))A(value);
+.else
+  igs.info(name + " changed to " + value);
+  $(agentNameToCAgentName(definition.name):camel).set$(nameToCName(parameter.name))A(value);
+.endif
+}
+
+.endfor
+.if (count(definition.service))
+//services
+.endif
+.for definition.service
+function $(nameToCName(service.name))Callback(senderAgentName, senderAgentUUID, serviceName, serviceArgs, token, myData) {
+  igs.info(senderAgentName + "(" + senderAgentUUID + ") called " + serviceName);
+.if (count (service.argument))
+
+  if (serviceArgs.length < $(count (service.argument)))
+  {
+      igs.warn("Invalid number of arguments ($(count (service.argument)) expected, " + serviceArgs.length \
+      +  " received). Service will not be executed.");
+      return;
+  }
+.endif
+.index = 0
+.for service.argument
+
+  if ((serviceArgs[$(index)] == null) || (serviceArgs[$(index)].value == null))
+  {
+      igs.warn("Unable to retrieve service argument at index $(index). Service will not be executed.");
+      return;
+  }
+  if (serviceArgs[$(index)].type !== ioValueTypes.$(typeToIGSType(type)))
+  {
+      igs.warn("Argument at index $(index) is not of type $(typeToIGSType(type)). Service will not be executed.");
+      return;
+  }
+.index = index + 1
+.endfor
+
+  $(agentNameToCAgentName(definition.name):camel).$(nameToCName(service.name))(\
+.index = 0
+.for service.argument
+serviceArgs[$(index)].value\
+.if (! last ())
+, \
+.endif
+.index = index + 1
+.endfor
+\);
+}
+
+.endfor
+
+// Command line interpreter
+function printUsage() {
+    console.info("Usage examples:");
+    console.info("    node index.js --verbose --device en0 --port 5670");
+    console.info("\\nIngescape parameters:");
+    console.info("--verbose : enable verbose mode in the application (default is disabled)");
+    console.info("--device device_name : name of the network device to be used (useful if several devices are available)");
+    console.info("--port port_number : port used for autodiscovery between agents (default: " + port + ")");
+    console.info("--name agent_name : published name of this agent (default: " + agentName + ")");
+    console.info("Security:");
+    console.info("--igsCert filePath : path to a private certificate used to connect to a secure platform");
+    console.info("--publicCerts directoryPath : path to a directory providing public certificates usable by ingescape");
+}
+
+const optionDefinitions = [
+    { name : 'verbose', alias: 'v', type: Boolean},
+    { name : 'device', alias: 'd', type: String},
+    { name : 'port', alias: 'p', type: Number},
+    { name : 'name', alias: 'n', type: String},
+    { name : 'igsCert', type: String},
+    { name : 'publicCerts', type: String},
+    { name : 'help', alias: 'h', type: Boolean}
+];
+
+const options = commandLineArgs(optionDefinitions);
+if (options.help) {
+    printUsage();
+    process.exit(0);
+}
+if (options.verbose)
+    verbose = true;
+if (options.device)
+    networkDevice = options.device;
+if (options.port)
+    port = options.port;
+if (options.name)
+    agentName = options.name;
+if (options.igsCert)
+    igsCertPath = options.igsCert
+if (options.publicCerts)
+    publicCertsDir = options.publicCerts
+
+
+igs.agentSetName(agentName);
+igs.logSetConsole(verbose);
+igs.logSetFile(true, null);
+igs.logSetStream(verbose);
+.if (defined (definition.version) & string.length(definition.version))
+igs.definitionSetVersion("$(definition.version)");
+.endif
+.if (defined (definition->description) & string.length(definition->description))
+igs.definitionSetDescription("$(definition->description)")
+.endif
+.if (defined (definition.class) & string.length(definition.class))
+igs.definitionSetClass("$(definition.class)")
+.endif
+.if (defined (definition.package) & string.length(definition.package))
+igs.definitionSetPackage("$(definition.package)")
+.endif
+igs.setCommandLine(process.argv.join(" "));
+
+//security
+if (igsCertPath.length > 0) {
+    if (fs.existsSync(igsCertPath)) {
+        igs.enableSecurity(igsCertPath, publicCertsDir);
+    }
+    else {
+        igs.error("Could not find Ingescape certificate file '" + igsCertPath + "': exiting");
+        process.exit();
+    }
+}
+
+//network device if not set
+if (networkDevice.length === 0) {
+    //we have no device to start with: try to find one
+    let devices = igs.netDevicesList();
+    let addresses = igs.netAddressesList();
+    if (devices.length === 1) {
+        //we have exactly one compliant network device available: we use it
+        networkDevice = devices[0];
+        igs.info("using " + networkDevice + " as default network device (this is the only one available)");
+    }
+    else if ((devices.length === 2) && ((addresses[0] === "127.0.0.1") || (addresses[1] === "127.0.0.1"))) {
+        //we have two devices, one of which is the loopback
+        //pick the device that is NOT the loopback
+        if (addresses[0] === "127.0.0.1")
+            networkDevice = devices[1];
+        else
+            networkDevice = devices[0];
+        igs.info("using " + networkDevice + " as default network device (this is the only one available that is not the loopback)");
+    }
+    else {
+        if (devices.length === 0)
+            igs.error("No network device found: aborting.");
+        else {
+            igs.error("No network device passed as command line parameter and several are available.");
+            console.info("Please use one of these network devices:");
+            for (let i = 0; i < devices.length; i++)
+                console.info(devices[i]);
+            console.info();
+            printUsage();
+        }
+        process.exit();
+    }
+}
+
+.for definition.parameter
+.if ((parameter.type = "INTEGER") | (parameter.type = "DOUBLE"))
+igs.attributeCreate("$(parameter.name)", ioValueTypes.$(typeToIGSType(parameter.type)), 0);
+.elsif (parameter.type = "BOOL")
+igs.attributeCreate("$(parameter.name)", ioValueTypes.$(typeToIGSType(parameter.type)), false);
+.elsif (parameter.type = "STRING")
+igs.attributeCreate("$(parameter.name)", ioValueTypes.$(typeToIGSType(parameter.type)), "");
+.elsif (parameter.type = "DATA")
+igs.attributeCreate("$(parameter.name)", ioValueTypes.$(typeToIGSType(parameter.type)), new ArrayBuffer());
+.endif
+.if (defined (parameter.description) & string.length(parameter.description))
+igs.attributeSetDescription("$(parameter.name)", "$(parameter.description)");
+.endif
+.if (defined (parameter.constraint) & string.length(parameter.constraint))
+igs.attributeAddConstraint("$(parameter.name)", "$(parameter.constraint)");
+.endif
+.if (defined (parameter.detailedTypeFullName) & string.length(parameter.detailedTypeFullName))
+.if (defined (parameter.detailedTypeSpecification))
+igs.attributeSetDetailedType("$(parameter.name)", "$(parameter.detailedTypeFullName)", "$(parameter.detailedTypeSpecification)");
+.else
+igs.attributeSetDetailedType("$(parameter.name)", "$(parameter.detailedTypeFullName)", "");
+.endif
+.endif
+.endfor
+
+.for definition.input
+.if ((input.type = "INTEGER") | (input.type = "DOUBLE"))
+igs.inputCreate("$(input.name)", ioValueTypes.$(typeToIGSType(input.type)), 0);
+.elsif (input.type = "IMPULSION")
+igs.inputCreate("$(input.name)", ioValueTypes.$(typeToIGSType(input.type)), null);
+.elsif (input.type = "BOOL")
+igs.inputCreate("$(input.name)", ioValueTypes.$(typeToIGSType(input.type)), false);
+.elsif (input.type = "STRING")
+igs.inputCreate("$(input.name)", ioValueTypes.$(typeToIGSType(input.type)), "");
+.elsif (input.type = "DATA")
+igs.inputCreate("$(input.name)", ioValueTypes.$(typeToIGSType(input.type)), new ArrayBuffer());
+.endif
+.if (defined (input.description) & string.length(input.description))
+igs.inputSetDescription("$(input.name)", "$(input.description)");
+.endif
+.if (defined (input.constraint) & string.length(input.constraint))
+igs.inputAddConstraint("$(input.name)", "$(input.constraint)");
+.endif
+.if (defined (input.detailedTypeFullName) & string.length(input.detailedTypeFullName))
+.if (defined (input.detailedTypeSpecification))
+igs.inputSetDetailedType("$(input.name)", "$(input.detailedTypeFullName)", "$(input.detailedTypeSpecification)");
+.else
+igs.inputSetDetailedType("$(input.name)", "$(input.detailedTypeFullName)", "");
+.endif
+.endif
+.endfor
+
+.for definition.output
+.if ((output.type = "INTEGER") | (output.type = "DOUBLE"))
+igs.outputCreate("$(output.name)", ioValueTypes.$(typeToIGSType(output.type)), 0);
+.elsif (output.type = "IMPULSION")
+igs.outputCreate("$(output.name)", ioValueTypes.$(typeToIGSType(output.type)), null);
+.elsif (output.type = "BOOL")
+igs.outputCreate("$(output.name)", ioValueTypes.$(typeToIGSType(output.type)), false);
+.elsif (output.type = "STRING")
+igs.outputCreate("$(output.name)", ioValueTypes.$(typeToIGSType(output.type)), "");
+.elsif (output.type = "DATA")
+igs.outputCreate("$(output.name)", ioValueTypes.$(typeToIGSType(output.type)), new ArrayBuffer());
+.endif
+.if (defined (output.description) & string.length(output.description))
+igs.outputSetDescription("$(output.name)", "$(output.description)");
+.endif
+.if (defined (output.constraint) & string.length(output.constraint))
+igs.outputAddConstraint("$(output.name)", "$(output.constraint)");
+.endif
+.if (defined (output.detailedTypeFullName) & string.length(output.detailedTypeFullName))
+.if (defined (output.detailedTypeSpecification))
+igs.outputSetDetailedType("$(output.name)", "$(output.detailedTypeFullName)", "$(output.detailedTypeSpecification)");
+.else
+igs.outputSetDetailedType("$(output.name)", "$(output.detailedTypeFullName)", "");
+.endif
+.endif
+.endfor
+
+.for definition.input
+igs.observeInput("$(input.name)", $(nameToCName(input.name))InputCallback, null);
+.endfor
+.for definition.parameter
+igs.observeAttribute("$(parameter.name)", $(nameToCName(parameter.name))AttributeCallback, null);
+.endfor
+
+.for definition.service
+igs.serviceInit("$(service.name)", $(nameToCName(service.name))Callback, null);
+.if (defined (service.description) & string.length(service.description))
+igs.serviceSetDescription("$(service.name)", "$(service.description)");
+.endif
+.for service.argument
+igs.serviceArgAdd("$(service.name)", "$(argument.name)", ioValueTypes.$(typeToIGSType(argument.type)));
+.if (defined (argument.description) & string.length(argument.description))
+igs.serviceArgSetDescription("$(service.name)", "$(argument.name)", "$(argument.description)");
+.endif
+.endfor
+.for service.reply
+igs.serviceReplyAdd("$(service.name)", "$(reply.name)");
+.if (defined (reply.description) & string.length(reply.description))
+igs.serviceReplySetDescription("$(service.name)", "$(reply.name)", "$(reply.description)");
+.endif
+.for reply.argument
+igs.serviceReplyArgAdd("$(service.name)", "$(reply.name)", "$(argument.name)", ioValueTypes.$(typeToIGSType(argument.type)));
+.if (defined (argument.description) & string.length(argument.description))
+igs.serviceReplyArgSetDescription("$(service.name)", "$(reply.name)", "$(argument.name)", "$(argument.description)");
+.endif
+.endfor
+.endfor
+.endfor
+
+//actually start ingescape
+igs.startWithDevice(networkDevice, port);
+
+// Properly stop our agent/process
+function forcedStopCallback(myData) {
+    process.exit();
+}
+igs.observeForcedStop(forcedStopCallback, null);
+
+process.on('SIGINT', function() {
+    process.exit();
+});
+
+process.on('exit', (code) => {
+    igs.stop();
+});
+
+.
+.####################################################################################
+.echo "Generating other static files ..."
+.output "LICENSE"
+Add your license here
+.
+.output "README.md"
+# $(definition.name)
+
+## Prerequisites
+
+* NodeJS (https://nodejs.org/en/download/)
+
+## Install dependencies
+```bash
+npm install
+```
+
+## Run
+```bash
+node index.js --verbose --port 9009
+```
+
+.endtemplate
